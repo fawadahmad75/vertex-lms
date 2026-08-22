@@ -8,9 +8,9 @@ type BadgeProps = {
 };
 
 const variantClasses: Record<BadgeVariant, string> = {
-  video: "bg-neutral-900 text-white",
-  lesson: "bg-primary-100 text-primary-500",
-  popular: "bg-primary-500 text-white",
+  video: "bg-primary-100 text-primary-500",
+  lesson: "bg-indigo-50 text-indigo-600",
+  popular: "bg-primary-100 text-primary-500",
 };
 
 export function Badge({ variant, children }: BadgeProps) {

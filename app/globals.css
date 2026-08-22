@@ -18,6 +18,10 @@
   --neutral-50: #fafafc;
   --neutral-white: #ffffff;
 
+  /* Warm page surfaces (home page frame) */
+  --surface-page: #f6f2ee;
+  --surface-panel: #fbf8f5;
+
   /* Semantic */
   --background: var(--neutral-50);
   --foreground: var(--neutral-900);
@@ -55,6 +59,9 @@
   --color-neutral-100: var(--neutral-100);
   --color-neutral-50: var(--neutral-50);
   --color-neutral-white: var(--neutral-white);
+
+  --color-surface-page: var(--surface-page);
+  --color-surface-panel: var(--surface-panel);
 
   --font-display: var(--font-playfair);
   --font-sans: var(--font-inter);
@@ -106,7 +113,18 @@
 }
 
 body {
-  background: var(--neutral-50);
+  background: var(--surface-page);
   color: var(--neutral-900);
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+/* Diagonal hatch texture shown in the page gutters. */
+.bg-hatch {
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(15, 23, 42, 0.035) 0px,
+    rgba(15, 23, 42, 0.035) 1px,
+    transparent 1px,
+    transparent 9px
+  );
 }

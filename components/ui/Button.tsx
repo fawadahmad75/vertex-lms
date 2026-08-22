@@ -2,14 +2,23 @@ import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { ExternalLink, Play } from "lucide-react";
 
 type ButtonVariant = "primary" | "secondary" | "tertiary" | "text";
+type ButtonSize = "md" | "lg";
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: ButtonVariant;
+  size?: ButtonSize;
+  /** Render as a link instead of a button (for navigation actions). */
+  href?: string;
   children: ReactNode;
 };
 
 const baseClasses =
-  "inline-flex h-11 items-center justify-center gap-2 rounded-md px-4 font-sans text-sm font-medium transition-colors disabled:cursor-not-allowed";
+  "inline-flex items-center justify-center gap-2 rounded-md font-sans font-medium transition-colors disabled:cursor-not-allowed";
+
+const sizeClasses: Record<ButtonSize, string> = {
+  md: "h-11 px-4 text-sm",
+  lg: "h-14 px-7 text-base",
+};
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
@@ -17,26 +26,41 @@ const variantClasses: Record<ButtonVariant, string> = {
   secondary:
     "border border-primary-500 bg-white text-primary-500 hover:bg-primary-100 disabled:border-neutral-200 disabled:text-neutral-300",
   tertiary:
-    "bg-transparent px-3 text-neutral-900 hover:text-primary-500 disabled:text-neutral-300",
-  text: "bg-transparent px-3 text-neutral-900 hover:text-primary-500 disabled:text-neutral-300",
+    "bg-transparent text-neutral-900 hover:text-primary-500 disabled:text-neutral-300",
+  text: "bg-transparent text-neutral-900 hover:text-primary-500 disabled:text-neutral-300",
 };
 
 export function Button({
   variant = "primary",
+  size = "md",
+  href,
   children,
   className = "",
   disabled,
   ...props
 }: ButtonProps) {
-  return (
-    <button
-      className={`${baseClasses} ${variantClasses[variant]} ${className}`}
-      disabled={disabled}
-      {...props}
-    >
-      {children}
+  const classes = `${baseClasses} ${sizeClasses[size]} ${variantClasses[variant]} ${className}`;
+  const decoration = (
+    <>
       {variant === "tertiary" && <ExternalLink size={16} strokeWidth={2} />}
       {variant === "text" && <Play size={16} strokeWidth={2} fill="currentColor" />}
+    </>
+  );
+
+  if (href) {
+    // Plain anchor until these routes exist (Next typed routes).
+    return (
+      <a href={href} className={classes}>
+        {children}
+        {decoration}
+      </a>
+    );
+  }
+
+  return (
+    <button className={classes} disabled={disabled} {...props}>
+      {children}
+      {decoration}
     </button>
   );
 }

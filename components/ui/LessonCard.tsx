@@ -23,7 +23,7 @@ export function LessonCard(props: LessonCardProps) {
     <div className="flex w-full flex-col gap-3 rounded-lg border border-neutral-200 bg-white p-4 shadow-sm">
       <Badge variant={props.variant}>{props.variant}</Badge>
       <div className="flex flex-col gap-1">
-        <h3 className="font-sans text-base font-semibold text-neutral-900">{props.title}</h3>
+        <h3 className="font-display text-base font-semibold text-neutral-900">{props.title}</h3>
         <p className="font-sans text-sm text-neutral-500">{props.description}</p>
       </div>
 
