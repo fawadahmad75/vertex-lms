@@ -2,6 +2,9 @@ import { ArrowRight } from "lucide-react";
 import { CourseCard } from "@/components/ui/CourseCard";
 import { placeholderCourses } from "@/lib/placeholder-courses";
 
+/**
+ * Renders the all-courses section with navigation and course cards.
+ */
 export function CourseGrid() {
   return (
     <section className="px-6 pt-14 pb-16 sm:px-10">

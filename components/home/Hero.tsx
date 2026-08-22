@@ -2,6 +2,11 @@ import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 
+/**
+ * Renders the landing-page hero section with course navigation and a learning search field.
+ *
+ * @returns The hero section content
+ */
 export function Hero() {
   return (
     <section className="flex flex-col items-center px-6 pt-16 pb-20 text-center sm:px-10 sm:pt-20 sm:pb-24">

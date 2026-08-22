@@ -13,6 +13,13 @@ const variantClasses: Record<BadgeVariant, string> = {
   popular: "bg-primary-100 text-primary-500",
 };
 
+/**
+ * Renders styled content with a variant-specific badge appearance.
+ *
+ * @param variant - The visual variant applied to the badge
+ * @param children - The content displayed inside the badge
+ * @returns The rendered badge element
+ */
 export function Badge({ variant, children }: BadgeProps) {
   return (
     <span

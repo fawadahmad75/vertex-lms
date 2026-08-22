@@ -3,7 +3,13 @@ type LogoProps = {
   className?: string;
 };
 
-/** The Vertex mark: an orange chevron with a darker inner notch. */
+/**
+ * Renders the Vertex chevron mark.
+ *
+ * @param size - The mark's width in pixels.
+ * @param className - Additional CSS class names applied to the mark.
+ * @returns The Vertex mark as an SVG element.
+ */
 export function Logo({ size = 28, className = "" }: LogoProps) {
   return (
     <svg
@@ -20,6 +26,11 @@ export function Logo({ size = 28, className = "" }: LogoProps) {
   );
 }
 
+/**
+ * Renders the Vertex logo alongside its wordmark text.
+ *
+ * @param className - Additional CSS classes applied to the wordmark container
+ */
 export function Wordmark({ className = "" }: { className?: string }) {
   return (
     <span className={`flex items-center gap-2 ${className}`}>

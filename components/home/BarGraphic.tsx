@@ -1,6 +1,9 @@
 /** Decorative bar-chart motif that fades out at the foot of the page. */
 const bars = [42, 78, 55, 96, 64, 88, 0, 0, 70, 100, 58, 84, 46];
 
+/**
+ * Renders a decorative, accessibility-hidden bar-chart graphic.
+ */
 export function BarGraphic() {
   return (
     <div

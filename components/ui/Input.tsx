@@ -18,6 +18,13 @@ const inputSizeClasses: Record<InputSize, string> = {
   lg: "text-base sm:text-lg",
 };
 
+/**
+ * Renders a styled search input with optional size and keyboard shortcut display.
+ *
+ * @param shortcut - Optional keyboard shortcut text shown beside the input
+ * @param size - Controls the input's medium or large dimensions
+ * @returns The styled search input element
+ */
 export function Input({ shortcut, size = "md", className = "", ...props }: InputProps) {
   return (
     <div

@@ -7,6 +7,14 @@ type ResourceCardProps = {
   size: string;
 };
 
+/**
+ * Displays a resource's title, description, format, and size in a bordered card.
+ *
+ * @param title - The resource title
+ * @param description - A brief description of the resource
+ * @param format - The resource file format
+ * @param size - The resource size
+ */
 export function ResourceCard({ title, description, format, size }: ResourceCardProps) {
   return (
     <div className="flex w-full items-start gap-3 rounded-lg border border-neutral-200 bg-white p-4 shadow-sm">

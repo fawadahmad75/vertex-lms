@@ -18,6 +18,11 @@ export const metadata: Metadata = {
     "Vertex understands what you want to learn and finds the exact lessons across all your courses.",
 };
 
+/**
+ * Wraps page content in the application's root HTML document layout.
+ *
+ * @param children - The page content to render inside the document body
+ */
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
