@@ -27,6 +27,13 @@ import { Navbar } from "@/components/ui/Navbar";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Pagination } from "@/components/ui/Pagination";
 
+/**
+ * Renders a bordered design-system section with a numbered heading and content.
+ *
+ * @param number - The section number displayed before the heading
+ * @param title - The section heading
+ * @param children - The content rendered inside the section
+ */
 function Section({
   number,
   title,
@@ -49,6 +56,13 @@ function Section({
   );
 }
 
+/**
+ * Displays a color swatch with its name and hexadecimal label.
+ *
+ * @param hex - The color value used for the swatch background
+ * @param label - The color value label displayed below the swatch
+ * @param name - The color name displayed below the swatch
+ */
 function ColorSwatch({ hex, label, name }: { hex: string; label: string; name: string }) {
   return (
     <div className="flex flex-col gap-2">
@@ -87,6 +101,9 @@ const spacingScale = [
 
 const outlineIcons = [Bell, Search, Play, FileText, Bookmark, BarChart2, Clock, User, ChevronRight];
 
+/**
+ * Renders the Vertex design system showcase page.
+ */
 export default function Home() {
   return (
     <div className="flex min-h-full flex-col gap-6 bg-neutral-50 p-6">

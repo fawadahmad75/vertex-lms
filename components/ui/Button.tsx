@@ -30,6 +30,14 @@ const variantClasses: Record<ButtonVariant, string> = {
   text: "bg-transparent text-neutral-900 hover:text-primary-500 disabled:text-neutral-300",
 };
 
+/**
+ * Renders a styled button or link with optional variant-specific decoration.
+ *
+ * @param variant - The visual style to apply.
+ * @param size - The button size.
+ * @param href - The destination that causes the component to render an anchor.
+ * @returns A styled anchor when `href` is provided; otherwise, a styled button.
+ */
 export function Button({
   variant = "primary",
   size = "md",

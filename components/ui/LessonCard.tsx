@@ -18,6 +18,12 @@ type LessonCardPlainProps = {
 
 type LessonCardProps = LessonCardVideoProps | LessonCardPlainProps;
 
+/**
+ * Renders a lesson card with variant-specific metadata and actions.
+ *
+ * @param props - The card content and variant-specific metadata.
+ * @returns The rendered lesson card.
+ */
 export function LessonCard(props: LessonCardProps) {
   return (
     <div className="flex w-full flex-col gap-3 rounded-lg border border-neutral-200 bg-white p-4 shadow-sm">

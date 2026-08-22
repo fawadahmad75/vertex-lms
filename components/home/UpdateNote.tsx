@@ -1,5 +1,8 @@
 import { Star } from "lucide-react";
 
+/**
+ * Renders an announcement about new courses and lessons added each week.
+ */
 export function UpdateNote() {
   return (
     <div className="flex items-center gap-4 px-6 sm:px-10">

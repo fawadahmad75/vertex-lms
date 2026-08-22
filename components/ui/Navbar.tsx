@@ -15,6 +15,14 @@ type NavbarProps = {
   avatarInitials?: string;
 };
 
+/**
+ * Renders the Vertex navigation bar with links and optional account actions.
+ *
+ * @param links - Navigation items to display
+ * @param showActions - Whether to display notification and account controls
+ * @param avatarInitials - Initials displayed in the account avatar
+ * @returns The rendered navigation bar
+ */
 export function Navbar({ links, showActions = false, avatarInitials = "AL" }: NavbarProps) {
   return (
     <nav className="w-full border-b border-neutral-200">

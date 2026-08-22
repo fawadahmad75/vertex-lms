@@ -13,6 +13,13 @@ type CourseCardProps = {
   href?: string;
 };
 
+/**
+ * Renders course information in a styled card with optional navigation.
+ *
+ * @param iconClassName - Tailwind classes applied to the icon tile.
+ * @param href - URL used to make the card clickable.
+ * @returns A course card rendered as a link when `href` is provided, or as a non-clickable container otherwise.
+ */
 export function CourseCard({
   icon,
   title,
