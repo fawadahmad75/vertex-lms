@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { Bell } from "lucide-react";
+import { Show, SignInButton, SignUpButton, UserButton } from "@clerk/nextjs";
 import { Logo } from "./Logo";
+import { Button } from "./Button";
 
 type NavLink = {
   label: string;
@@ -9,13 +11,11 @@ type NavLink = {
 
 type NavbarProps = {
   links: NavLink[];
-  /** Render the notification bell and account avatar on the right. */
+  /** Render the notification bell and account controls on the right. */
   showActions?: boolean;
-  /** Initials shown in the avatar placeholder (Clerk replaces this later). */
-  avatarInitials?: string;
 };
 
-export function Navbar({ links, showActions = false, avatarInitials = "AL" }: NavbarProps) {
+export function Navbar({ links, showActions = false }: NavbarProps) {
   return (
     <nav className="w-full border-b border-neutral-200">
       <div className="mx-auto flex w-full max-w-[1120px] items-center gap-6 px-6 py-4 sm:px-10 sm:py-6">
@@ -49,12 +49,23 @@ export function Navbar({ links, showActions = false, avatarInitials = "AL" }: Na
             >
               <Bell size={22} strokeWidth={1.75} />
             </button>
-            <span
-              className="flex h-11 w-11 items-center justify-center rounded-full bg-neutral-200 font-sans text-sm font-medium text-neutral-700"
-              aria-label="Account"
-            >
-              {avatarInitials}
-            </span>
+            <Show when="signed-out">
+              <div className="flex items-center gap-2 sm:gap-3">
+                <SignInButton mode="modal">
+                  <Button variant="secondary">Sign in</Button>
+                </SignInButton>
+                <SignUpButton mode="modal">
+                  <Button variant="primary">Sign up</Button>
+                </SignUpButton>
+              </div>
+            </Show>
+            <Show when="signed-in">
+              <UserButton
+                appearance={{
+                  elements: { avatarBox: "h-11 w-11" },
+                }}
+              />
+            </Show>
           </div>
         )}
       </div>
